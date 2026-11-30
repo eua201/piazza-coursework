@@ -56,13 +56,6 @@ Keep the value private and reuse it after restarting the terminal. Changing it i
 
 A missing variable causes KeyError: JWT_SECRET; set it before starting the app.
 
-This router contains the registration and login endpoints.
-
-POST /auth/register checks for duplicate emails, hashes the password, and stores the user.
-response_model=schemas.UserResponse prevents the hashed password from being returned.
-POST /auth/login finds the user by email.
-verify_password(...) checks the submitted password.
-If the login is correct, the API returns a bearer token.
 
 ## Running the server
 From the project root, with the .venv active and JWT_SECRET set:
@@ -77,6 +70,6 @@ From the project root, with the .venv active and JWT_SECRET set:
 
 
 Setup and JWT secret steps adapted from Week 4 lab, Parts 1–3 (Birkbeck Advanced Cloud Computing)
--https://github.com/warestack/cc/blob/4fc02cfbd95d5840b660ebb96eff91c208904472/class-4/lab/part-1.md
--https://github.com/warestack/cc/blob/4fc02cfbd95d5840b660ebb96eff91c208904472/class-4/lab/part-2.md
--https://github.com/warestack/cc/blob/4fc02cfbd95d5840b660ebb96eff91c208904472/class-4/lab/part-3.md
+- https://github.com/warestack/cc/blob/4fc02cfbd95d5840b660ebb96eff91c208904472/class-4/lab/part-1.md
+- https://github.com/warestack/cc/blob/4fc02cfbd95d5840b660ebb96eff91c208904472/class-4/lab/part-2.md
+- https://github.com/warestack/cc/blob/4fc02cfbd95d5840b660ebb96eff91c208904472/class-4/lab/part-3.md
