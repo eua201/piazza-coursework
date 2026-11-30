@@ -7,7 +7,7 @@ from fastapi import FastAPI
 from app.database import engine
 from app import models
 from app.models import seed_topics
-from app.routers import auth
+from app.routers import auth,posts
 
 
 
@@ -20,6 +20,7 @@ async def lifespan(app: FastAPI):
 
 app = FastAPI(title="FastAPI for Piazza Assignment",lifespan=lifespan)
 app.include_router(auth.router, prefix="/auth",tags=["auth"])
+app.include_router(posts.router, prefix="/posts", tags=["posts"]) 
 
 
 @app.get("/")

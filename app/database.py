@@ -3,9 +3,8 @@
 #Changes: location now comes from an environment variable with a default, and the parent folder is created if missing.
 import os
 from pathlib import Path
-
 from sqlalchemy import create_engine
-from sqlalchemy.orm import declarative_base, sessionmaker
+from sqlalchemy.orm import DeclarativeBase, sessionmaker
 
 DEFAULT_DB_PATH = Path(__file__).resolve().parent / "piazza.db"
 
@@ -26,7 +25,9 @@ engine = create_engine(
 )
 
 SessionLocal = sessionmaker(autocommit=False, autoflush=False, bind=engine)
-Base = declarative_base()
+
+class Base(DeclarativeBase):
+    pass
 
 
 def get_db():
