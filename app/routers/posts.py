@@ -15,8 +15,8 @@ from sqlalchemy import func, select
 from sqlalchemy.orm import Session
 from app.database import get_db
 from app.security import get_current_user
-from app.models import Post,Topic,User,utc_now,ReactionType,Reaction,TopicName
-from app.schemas import PostCreate,PostResponse,ReactionCounts,ReactionCreate
+from app.models import Post,Topic,User,utc_now,ReactionType,Reaction,TopicName, Comment
+from app.schemas import PostCreate,PostResponse,ReactionCounts,ReactionCreate, CommentCreate, CommentResponse
 router = APIRouter()
 
 # ---------- Helpers ----------
@@ -49,6 +49,25 @@ def get_post_response(db:Session, post:Post) -> PostResponse:
     )
 
 # ---------- Comments ----------
+@router.post("/{post_id}/comments", response_model=CommentResponse, status_code=201)
+def add_comment(post_id:int, comment_in: CommentCreate, db: Session = Depends(get_db),current_user:User =Depends(get_current_user),):
+
+    post = db.get(Post,post_id)
+
+    if post is None:
+        raise HTTPException(status_code=404, detail="Post does not exist")
+    if utc_now() >= post.expires_at:
+        raise HTTPException(status_code=409, detail="Post has expired")
+    comment = Comment(
+            post_id=post_id,
+            user_id=current_user.id,
+            body=comment_in.body
+            )
+    db.add(comment)
+    db.commit()
+    db.refresh(comment)
+
+    return comment
 
 # ---------- Reactions ----------
 
