@@ -1,0 +1,10 @@
+#Entries listed with help from Claude (AI), 2–3 Dec 2026; reasons checked against the brief's requirement to exclude databases and secrets.
+__pycache__/
+.venv/
+*.db
+.env
+.git
+tests/
+.pytest_cache
+test-results.txt
+docs/
