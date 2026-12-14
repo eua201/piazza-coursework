@@ -1,0 +1,12 @@
+#Reference: https://www.baeldung.com/ops/kubernetes-persistent-volume-pv-claim-pvc
+# Structure, indentation and fields created with feedback from Claude (AI), 14 Dec 2026.
+apiVersion: v1
+kind: PersistentVolumeClaim
+metadata:
+  name: piazza-data
+spec:
+  accessModes:
+   - ReadWriteOnce 
+  resources: 
+    requests:
+      storage: 1Gi

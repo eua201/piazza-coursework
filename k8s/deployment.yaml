@@ -1,0 +1,61 @@
+#Adapted from warestack/cc class-7/lab/k8s/deployment.yaml changed metadata name from Fast API to piazza, added volumes,  replaced Docker Hub image, port 8000, recreate strategy, env from Secret, removed runAsNonRoot (Image runs as root)
+# Structure, indentation and key names corrected with feedback from Claude (AI), 14 Dec 2026.
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: piazza
+spec:
+  replicas: 1
+  strategy: 
+    type: Recreate
+  selector:
+    matchLabels:
+      app: piazza
+  template:
+    metadata:
+      labels:
+        app: piazza
+    spec:
+      securityContext:
+        seccompProfile:
+          type: RuntimeDefault
+      containers:
+        - name: piazza
+          image: eattuk/piazza-api:1.0
+          ports:
+            - name: http
+              containerPort: 8000
+          env:
+            - name: DATABASE_PATH
+              value: /data/piazza.db
+            - name: JWT_SECRET
+              valueFrom:
+                secretKeyRef:
+                  name: piazza-secret
+                  key: JWT_SECRET
+          volumeMounts:
+            - name: data
+              mountPath: /data
+          securityContext:
+            allowPrivilegeEscalation: false
+            capabilities:
+              drop: [ALL]
+          resources:
+            requests:
+              cpu: 250m
+              memory: 512Mi
+            limits:
+              cpu: 250m
+              memory: 512Mi
+          readinessProbe:
+            httpGet:
+              path: /health
+              port: http
+          livenessProbe:
+            httpGet:
+              path: /health
+              port: http
+      volumes:
+        - name: data
+          persistentVolumeClaim:
+            claimName: piazza-data
